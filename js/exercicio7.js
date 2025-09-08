@@ -1,8 +1,23 @@
 function listarCasos() {
     let todosOsCasos = []
     //--- inclua seu algoritmo aqui ---
-
     
+    for (let i = 10; i <= 99; i++) {
+        const quadrado = i * i;
+        const quadradoStr = quadrado.toString();
+        
+        // Verifica se o quadrado tem exatamente 4 dígitos
+        if (quadradoStr.length === 4) {
+            const primeiraParte = parseInt(quadradoStr.substring(0, 2));
+            const segundaParte = parseInt(quadradoStr.substring(2, 4));
+            const soma = primeiraParte + segundaParte;
+            
+            // Verifica se a soma das duas partes é igual ao número original
+            if (soma === i) {
+                todosOsCasos.push(i);
+            }
+        }
+    }
 
     //--- ---
     return todosOsCasos

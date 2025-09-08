@@ -1,26 +1,39 @@
 function haOnzeDigitos(cpf) {
     //---- edite aqui para a validação do exercício 9a
-    return false
+    return cpf && cpf.length === 11;
 }
 
 function todosOsOnzeDigitosSaoNumeros(cpf) {
     //---- edite aqui para a validação do exercício 9b
-    return false
+    return /^\d{11}$/.test(cpf);
 }
 
 function osOnzeNumerosSaoDiferentes(cpf) {
     //---- edite aqui para a validação do exercício 9c
-    return false
+    const primeiroDigito = cpf.charAt(0);
+    return !cpf.split('').every(digito => digito === primeiroDigito);
 }
 
 function oPrimeiroDigitoVerificadorEhValido(cpf) {
     //---- edite aqui para a validação do exercício 9d
-    return false
+    let soma = 0;
+    for (let i = 0; i < 9; i++) {
+        soma += parseInt(cpf.charAt(i)) * (10 - i);
+    }
+    let resto = (soma * 10) % 11;
+    if (resto === 10) resto = 0;
+    return parseInt(cpf.charAt(9)) === resto;
 }
 
 function oSegundoDigitoVerificadorEhValido(cpf) {
     //---- edite aqui para a validação do exercício 9e
-    return false
+    let soma = 0;
+    for (let i = 0; i < 10; i++) {
+        soma += parseInt(cpf.charAt(i)) * (11 - i);
+    }
+    let resto = (soma * 10) % 11;
+    if (resto === 10) resto = 0;
+    return parseInt(cpf.charAt(10)) === resto;
 }
 
 
